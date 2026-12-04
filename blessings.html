@@ -610,7 +610,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .blessing-occasions a{display:inline-block;margin:0 .12rem .3rem .65rem;color:var(--ink)}
 .blessing-result-feedback{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.6rem}
 .blessing-result-feedback[hidden]{display:none}
-@media print{.blessing-occasions,.blessing-result-feedback{display:none!important}}
+@media print{.hotam-return,.blessing-occasions,.blessing-result-feedback{display:none!important}}
 </style>
 <script>
 window.dataLayer=window.dataLayer||[];
@@ -674,7 +674,7 @@ if (location.hostname==='hotam.vip') {
 </fieldset>
 <label for="sender">ממי הברכה</label><input id="sender" name="blessing-signature" autocomplete="off" maxlength="70" placeholder="למשל יצחק ושיינדי לוי"><details class="recent" id="recent-sender" hidden><summary>בחירה מההיסטוריה · שם המברך</summary><div id="recent-sender-items"></div></details>
 <details id="advanced-settings"><summary>אפשרויות נוספות · נוסח, עיצוב והדפסה</summary>
-<div id="parents-field"><label for="parents">שמות ההורים (רשות)</label><input id="parents" maxlength="100" placeholder="למשל מוטי ודינה"><details class="recent" id="recent-parents" hidden><summary>בחירה מההיסטוריה · שמות ההורים</summary><div id="recent-parents-items"></div></details></div>
+<div id="parents-field"><label for="parents">שמות ההורים (רשות)</label><input id="parents" maxlength="100" placeholder="למשל אברהם ושרה"><details class="recent" id="recent-parents" hidden><summary>בחירה מההיסטוריה · שמות ההורים</summary><div id="recent-parents-items"></div></details></div>
 <div id="age-field" hidden><label for="age">איזה גיל חוגגים? (רשות)</label><input id="age" type="number" min="0" step="1" inputmode="numeric" placeholder="למשל 56"></div>
 <div id="relation-field" hidden><label for="relation">קרבה (רשות)</label><select id="relation"><option value="other">אחר / ללא ציון קרבה</option><option value="relative">משפחה</option><option value="parent">הורים</option><option value="grandparent">סבא וסבתא</option><option value="friend">חברים</option><option value="neighbor">שכנים</option><option value="inlaws">מחותנים</option><option value="siblings">אחים ואחיות</option><option value="uncles">דודים ודודות</option><option value="colleagues">עמיתים לעבודה</option><option value="community">בני הקהילה</option></select></div>
 <label for="style">נוסח ועיצוב</label><select id="style"><option value="modern">יהודי</option><optgroup label="דתי"><option value="religious">כללי</option><option value="religious-national">דתי לאומי</option><option value="hardal">חרד״לי</option></optgroup><optgroup label="חרדי"><option value="haredi">כללי</option><option value="hasidic" selected>חסידי</option><option value="litvish">ליטאי</option><option value="brisk">בריסקי · נוסח ישיבתי בשילוב ארמית</option><option value="chabad" hidden disabled>חב״ד</option><option value="concise" hidden disabled>חסידי תמציתי</option><option value="faith" hidden disabled>תורני · סייעתא דשמיא</option><option value="sephardi">ספרדי · תורני</option><option value="sephardi-yeshiva" hidden disabled>ספרדי · ישיבתי</option><option value="sephardi-family" hidden disabled>ספרדי · מסורתי משפחתי</option></optgroup></select>
@@ -691,7 +691,7 @@ if (location.hostname==='hotam.vip') {
 <div id="detail-subject-field" hidden><label for="detail-subject">על מי הפרט?</label><select id="detail-subject"><option value="bride">על הכלה</option><option value="groom">על החתן</option><option value="couple">על בני הזוג</option></select><small>למשל ״מתנדבת בארגון חיים לילד״. אפשר גם לכתוב משפט שלם לשילוב.</small></div><label for="detail" id="detail-label">פרטים אישיים לשילוב בברכה (רשות)</label><div class="dictation-field"><textarea id="detail" maxlength="260" placeholder="למשל: עוזר לאחיו להתכונן לשבת"></textarea>
 <button id="dictate" type="button" class="mic secondary" data-dictate="detail" aria-label="מיקרופון להכתבת פרטים"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/></svg></button></div>
 <small id="dictation-status" role="status"></small>
-<details class="date-settings"><summary>תאריך על הברכה</summary><fieldset id="hebrew-picker"><legend>תאריך האירוע</legend><label>שנה <select id="event-he-year"></select></label><label>חודש <select id="event-he-month"></select></label><label>יום <select id="event-he-day"></select></label></fieldset><details><summary>בחירה לפי תאריך לועזי</summary><label for="card-date">תאריך לועזי</label><input id="card-date" type="date"></details><small>אם לא בוחרים תאריך, יוצג התאריך העברי של היום.</small></details><button type="button" id="clear-history" class="secondary clear-history" hidden>ניקוי היסטוריית שמות במכשיר הזה</button></details><button type="submit">הכנת ברכה</button> <button type="button" class="secondary" id="refresh-blessing">רענן ברכה</button><span id="field-warning" class="form-error" hidden></span>
+<details class="date-settings"><summary>תאריך על הברכה</summary><label for="card-date-format">תצוגת תאריך</label><select id="card-date-format"><option value="he">תאריך עברי</option><option value="civil">תאריך לועזי</option><option value="both" selected>עברי ולועזי (בסוגריים)</option><option value="none">ללא תאריך</option></select><fieldset id="hebrew-picker"><legend>תאריך האירוע</legend><label>שנה <select id="event-he-year"></select></label><label>חודש <select id="event-he-month"></select></label><label>יום <select id="event-he-day"></select></label></fieldset><details><summary>בחירה לפי תאריך לועזי</summary><label for="card-date">תאריך לועזי</label><input id="card-date" type="date"></details><small>אם לא בוחרים יום, יוצג התאריך של היום לפי התצוגה שנבחרה.</small></details><button type="button" id="clear-history" class="secondary clear-history" hidden>ניקוי היסטוריית שמות במכשיר הזה</button></details><button type="submit">הכנת ברכה</button> <button type="button" class="secondary" id="refresh-blessing">רענן ברכה</button><span id="field-warning" class="form-error" hidden></span>
 
 <p id="form-feedback" role="status" aria-live="polite"></p>
 <small>הברכה מותאמת לפי הפרטים שמילאתם ומבחר נוסחים לפי האירוע. הטקסט המוקלד ותצלום הדף מעובדים בתצוגה המקומית.</small></form>
@@ -1332,7 +1332,10 @@ function writeHebrewDate(){
  const hebrew=hebrewNumber(Number(formatted.day))+' ב'+month+' '+hebrewNumber(Number(formatted.year)%1000);
  time.dateTime=chosen||new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jerusalem'}).format(now);
  const [y,m,d]=time.dateTime.split('-');
- time.textContent=hebrew+' ('+d+'.'+m+'.'+y+')';
+ const civil=d+'.'+m+'.'+y;
+ const mode=get('card-date-format').value;
+ time.hidden=mode==='none';
+ time.textContent=mode==='none'?'':mode==='he'?hebrew:mode==='civil'?civil:hebrew+' ('+civil+')';
  if(get('card-date').closest('.date-settings').open) syncHebrewPicker();
 
 }
@@ -2178,8 +2181,9 @@ get('clear-history').addEventListener('click',()=>{
  showHistory();
 });
 get('card-date').addEventListener('change',()=>{queueLivePreview();});
+get('card-date-format').addEventListener('change',()=>{saveDraft();writeHebrewDate();sizeCardCopy();});
 
-const draftFields=['event','recipient','unknown-name','parents','groom','target','host-name','occasion','age','baby-known','baby-name','birth-extra','siblings','sender','relation','style','language','composition','length','heading-mode','custom-title','headline-font','body-font','headline-ink','body-ink','emphasize-name','card-date','paper','paper-width','paper-height','appearance','mono-art','background-scope','background','detail-subject','detail'];
+const draftFields=['event','recipient','unknown-name','parents','groom','target','host-name','occasion','age','baby-known','baby-name','birth-extra','siblings','sender','relation','style','language','composition','length','heading-mode','custom-title','headline-font','body-font','headline-ink','body-ink','emphasize-name','card-date','card-date-format','paper','paper-width','paper-height','appearance','mono-art','background-scope','background','detail-subject','detail'];
 function saveDraft(){
  try{
   const draft=Object.fromEntries(draftFields.map(id=>[id,get(id).type==='checkbox'?get(id).checked:get(id).value]));
