@@ -614,26 +614,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #result[data-body-ink]:not([data-print="mono"]) .copy-slot #greeting{color:var(--custom-body-ink)!important}
 /* Let the card copy flow at reading size on narrow screens. */
 @media screen and (max-width:720px){
- #result,#result[data-trim="a5"]{aspect-ratio:auto;padding:1.5rem 1.25rem}
- #result .card-meta,
- #result[data-print="full"][data-art="true"][data-background^="rabbi-"] .card-meta{
+ :root:not(.preparing-print) #result{aspect-ratio:auto;padding:1.5rem 1.25rem}
+ :root:not(.preparing-print) #result .card-meta,
+ :root:not(.preparing-print) #result[data-print="full"][data-art="true"][data-background^="rabbi-"] .card-meta{
   position:relative;inset:auto;margin-block-end:1rem;overflow-wrap:anywhere}
- #result .copy-slot{position:static}
- #result .copy-slot .card-copy{padding:.75rem;background:var(--paper)}
- #result .copy-slot :is(#dear,#greeting,#signature),
- #result[data-rabbi="true"] .copy-slot :is(#rabbi-intro,#rabbi-honorific),
- #result[data-background] .copy-slot #signature{
+ :root:not(.preparing-print) #result .copy-slot{position:static}
+ :root:not(.preparing-print) #result .copy-slot .card-copy{padding:.75rem;background:var(--paper)}
+ :root:not(.preparing-print) #result .copy-slot :is(#dear,#greeting,#signature),
+ :root:not(.preparing-print) #result[data-rabbi="true"] .copy-slot :is(#rabbi-intro,#rabbi-honorific),
+ :root:not(.preparing-print) #result[data-background] .copy-slot #signature{
   font-size:1rem;line-height:1.5;overflow-wrap:anywhere;
  }
- #result[data-longverse="true"] .copy-slot #greeting{line-height:1.5;margin-inline:0}
- #result[data-event="bar"][data-extended="true"] .copy-slot #greeting{
+ :root:not(.preparing-print) #result[data-longverse="true"] .copy-slot #greeting{line-height:1.5;margin-inline:0}
+ :root:not(.preparing-print) #result[data-event="bar"][data-extended="true"] .copy-slot #greeting{
   display:block;font-size:1rem;line-height:1.5;
  }
- #result[data-event="bar"][data-extended="true"] .verse-stanza+.verse-stanza,
- #result[data-event="bar"][data-extended="true"] .verse-note{margin-block-start:.6em}
- #result .copy-slot #heading,
- #result:is([data-rabbi="true"],[data-longverse="true"],[data-bar-name="true"]) .copy-slot #heading{
+ :root:not(.preparing-print) #result[data-event="bar"][data-extended="true"] .verse-stanza+.verse-stanza,
+ :root:not(.preparing-print) #result[data-event="bar"][data-extended="true"] .verse-note{margin-block-start:.6em}
+ :root:not(.preparing-print) #result .copy-slot #heading,
+ :root:not(.preparing-print) #result:is([data-rabbi="true"],[data-longverse="true"],[data-bar-name="true"]) .copy-slot #heading{
   font-size:clamp(1.35rem,6cqw,1.8rem);
+ }
+ :root #result .card-meta time {
+  color:#242b29;background:#fffaf0;border-radius:3px;padding:.18rem .45rem;
+  font-size:.875rem;line-height:1.35;
+ }
+}
+@media screen {
+ :root.preparing-print #result,
+ :root.preparing-print #result[data-trim="a5"] {
+  width:var(--print-width);max-width:none;height:var(--print-height);min-height:0;
+  padding:0;border:0;
  }
 }
 </style><style id="print-size">@page{size:A4;margin:13mm}[hidden]{display:none!important}.next-step{grid-column:2;margin:0}.sample{white-space:pre-line}</style><link rel="canonical" href="https://hotam.vip/blessings.html">
@@ -2146,7 +2157,15 @@ function sizeCardCopy(){
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeCardCopy).observe(copySlot);
 document.fonts?.addEventListener('loadingdone',sizeCardCopy);
 document.fonts?.ready.then(sizeCardCopy);
-window.addEventListener('beforeprint',sizeCardCopy);
+function preparePrintLayout(){
+ document.documentElement.classList.add('preparing-print');
+ sizeCardCopy();
+}
+window.addEventListener('beforeprint',preparePrintLayout);
+window.addEventListener('afterprint',()=>{
+ document.documentElement.classList.remove('preparing-print');
+ sizeCardCopy();
+});
 function refreshLivePreview(){
  const valid=!validationIssue();
  try{
