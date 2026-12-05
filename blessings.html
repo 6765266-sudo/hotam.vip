@@ -612,6 +612,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #result[data-rabbi="true"] .copy-slot #rabbi-honorific{font-size:calc(3.4cqw * var(--fit-scale,1));font-weight:700;line-height:1.2;margin:.22em 0 .78em;text-align:center}
 #result[data-headline-ink]:not([data-print="mono"]) .copy-slot #heading{color:var(--custom-headline-ink)!important}
 #result[data-body-ink]:not([data-print="mono"]) .copy-slot #greeting{color:var(--custom-body-ink)!important}
+/* Let the card copy flow at reading size on narrow screens. */
+@media screen and (max-width:720px){
+ #result,#result[data-trim="a5"]{aspect-ratio:auto;padding:1.5rem 1.25rem}
+ #result .card-meta,
+ #result[data-print="full"][data-art="true"][data-background^="rabbi-"] .card-meta{
+  position:relative;inset:auto;margin-block-end:1rem;overflow-wrap:anywhere}
+ #result .copy-slot{position:static}
+ #result .copy-slot .card-copy{padding:.75rem;background:var(--paper)}
+ #result .copy-slot :is(#dear,#greeting,#signature),
+ #result[data-rabbi="true"] .copy-slot :is(#rabbi-intro,#rabbi-honorific),
+ #result[data-background] .copy-slot #signature{
+  font-size:1rem;line-height:1.5;overflow-wrap:anywhere;
+ }
+ #result[data-longverse="true"] .copy-slot #greeting{line-height:1.5;margin-inline:0}
+ #result[data-event="bar"][data-extended="true"] .copy-slot #greeting{
+  display:block;font-size:1rem;line-height:1.5;
+ }
+ #result[data-event="bar"][data-extended="true"] .verse-stanza+.verse-stanza,
+ #result[data-event="bar"][data-extended="true"] .verse-note{margin-block-start:.6em}
+ #result .copy-slot #heading,
+ #result:is([data-rabbi="true"],[data-longverse="true"],[data-bar-name="true"]) .copy-slot #heading{
+  font-size:clamp(1.35rem,6cqw,1.8rem);
+ }
+}
 </style><style id="print-size">@page{size:A4;margin:13mm}[hidden]{display:none!important}.next-step{grid-column:2;margin:0}.sample{white-space:pre-line}</style><link rel="canonical" href="https://hotam.vip/blessings.html">
 <link rel="stylesheet" href="hotam-navigation.css">
 <meta property="og:type" content="website">
@@ -2106,7 +2130,7 @@ const resultSheet=get('result');
 const copySlot=resultSheet.querySelector('.copy-slot');
 const cardCopy=copySlot.querySelector('.card-copy');
 function sizeCardCopy(){
- if(resultSheet.hidden||!copySlot.clientHeight)return;
+ if(resultSheet.hidden||!copySlot.clientHeight||getComputedStyle(copySlot).position==='static')return;
  function setScale(scale){resultSheet.style.setProperty('--fit-scale',scale.toFixed(4));}
  setScale(1);
  if(cardCopy.getBoundingClientRect().height<=copySlot.clientHeight-1)return;
