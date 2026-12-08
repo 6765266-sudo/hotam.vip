@@ -1,0 +1,93 @@
+/* Presentation for the two site entry pages. Their routes and behavior stay in the original markup. */
+.hotam-front {
+  --ink: #101a15;
+  --dark: #0d1611;
+  --gold: #e1c58b;
+  --cream: #faf2e2;
+  --muted: #ced4c9;
+  --line: #d1b57858;
+  background: radial-gradient(ellipse at 73% 11%, #283e30 0, var(--ink) 36%);
+}
+.hotam-front .top-note,
+.hotam-front .site-header { background: #101a15; }
+.hotam-front .site-header nav { align-items: center; flex-wrap: wrap; }
+.hotam-front .site-header nav a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  text-underline-offset: .35em;
+}
+.hotam-front .site-header nav a:hover { text-decoration: underline; }
+.hotam-front .header-contact,
+.hotam-front .button,
+.hotam-front .service-grid a { border-radius: 7px; }
+.hotam-front .hero {
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(2.8rem, 7vw, 6.6rem) clamp(2.2rem, 5vw, 4rem);
+  grid-template-columns: 1fr minmax(0, .95fr);
+}
+.hotam-front .hero h1 {
+  font-size: clamp(2.55rem, 6.2vw, 6rem);
+  line-height: 1.06;
+}
+.hotam-front .hero-film {
+  border-radius: 10px;
+  box-shadow: 0 1.1rem 2.8rem #080e0baa;
+}
+.hotam-front .hero-film > img { filter: sepia(.17) saturate(.84) brightness(1.06); }
+.hotam-front .hero-film > img.brand-fallback { filter: none; }
+.hotam-front .heritage-verse { border-inline-start-width: 2px; }
+.hotam-front .chapter-strip { background: #192a20; }
+.hotam-front .service-grid a {
+  background: linear-gradient(150deg, #213729, #18291f 82%);
+  border-inline-start: 2px solid #987e4c;
+}
+.hotam-front .service-grid a:hover,
+.hotam-front .service-grid a:focus-visible { background: #284334; border-color: var(--gold); }
+.hotam-front .service-grid strong { color: #efdaa8; }
+.hotam-front .search-box input { min-height: 44px; }
+.hotam-front .video-image { border-radius: 7px; overflow: hidden; }
+.hotam-front .contact-banner { background: #1d3025; color: var(--cream); }
+.hotam-front .contact-banner a:not(.button) { text-decoration: underline; text-underline-offset: .25em; }
+
+.hotam-center { background: #f6efe2; color: #203329; }
+.hotam-center header { background: #182c21; color: #fbf2de; }
+.hotam-center header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.hotam-center main > .hero {
+  border-radius: 12px;
+  background: #1d3428;
+  color: #fcf3e2;
+  border: 1px solid #51725c;
+}
+.hotam-center main > .hero h1 { color: inherit; line-height: 1.16; }
+.hotam-center main > .hero p { color: #e2e8dc; }
+.hotam-center main > .hero img { border-radius: 8px; }
+.hotam-center .cta { border-radius: 7px; }
+.hotam-center #open .grid > a {
+  border-radius: 8px;
+  border-inline-start: 3px solid #ae8850;
+  color: #203329;
+  background: #fffcf6;
+}
+.hotam-center #open .grid > a:hover,
+.hotam-center #open .grid > a:focus-visible { background: #eee3cb; }
+.hotam-center #soon .grid > article { border-radius: 8px; }
+.hotam-center a:focus-visible { outline: 3px solid #96601f; outline-offset: 4px; }
+
+@media (max-width: 700px) {
+  .hotam-front .site-header nav { justify-content: flex-start; gap: .1rem 1rem; padding-block: 0 .5rem; }
+  .hotam-front .site-header nav a { min-height: 40px; }
+  .hotam-front .hero { gap: 2rem; }
+  .hotam-front .hero-film { height: clamp(15rem, 77vw, 23rem); }
+  .hotam-front .search-box input { max-width: 48vw; }
+}
+
+@media (min-width: 1050px) and (max-height: 850px) {
+  .hotam-front .hero {
+    gap: clamp(2rem, 3vw, 3.5rem);
+    padding-block: clamp(2.25rem, 5vh, 3.25rem);
+  }
+  .hotam-front .hero h1 {
+    font-size: clamp(3rem, 4.2vw, 4.25rem);
+  }
+}
