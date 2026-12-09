@@ -663,7 +663,7 @@ if (location.hostname==='hotam.vip') {
 <fieldset id="engagement-fields" hidden><legend>למי מוסרים את הברכה?</legend>
 <label for="target">נמען</label><select id="target"><option value="parents">הורי הכלה</option><option value="groom-parents">הורי החתן</option><option value="bride">הכלה</option><option value="couple">בני הזוג</option></select>
 <div id="host-name-field"><label for="host-name">שמות ההורים (רשות)</label><input id="host-name" maxlength="100"></div>
-<label for="groom">שם החתן בכתיב הרצוי (רשות)</label><input id="groom" maxlength="70"></fieldset>
+<label for="groom">שם החתן בכתיב הרצוי (רשות)</label><input id="groom" maxlength="70" placeholder="למשל אברהם"></fieldset>
 
 <div id="occasion-field" hidden><label for="occasion">לכבוד מה הברכה? (חובה)</label><input id="occasion" maxlength="70" placeholder="למשל סיום לימודים או חזרה הביתה"></div>
 <fieldset id="birth-field" hidden><legend>פרטים למשפחה (רשות)</legend>
@@ -1924,7 +1924,7 @@ function updateEventFields(){
   if(!allowed&&get('style').value===key)get('style').value='hasidic';
  }
  updateBackgrounds();
- const [label,placeholder]=engagement?['שם הכלה בכתיב הרצוי','למשל רחל']:familyBirth?['שמות ההורים','למשל חיים ורחל']:recipientFields[selected];
+ const [label,placeholder]=engagement?['שם הכלה בכתיב הרצוי','למשל שרה']:familyBirth?['שמות ההורים','למשל חיים ורחל']:recipientFields[selected];
  get('birth-field').hidden=!familyBirth;
  get('unknown-name-field').hidden=!bar;
  get('unknown-name').disabled=!bar;
