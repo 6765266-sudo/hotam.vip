@@ -718,7 +718,10 @@ if (location.hostname==='hotam.vip') {
 
 <div id="occasion-field" hidden><label for="occasion">לכבוד מה הברכה? (חובה)</label><input id="occasion" maxlength="70" placeholder="למשל סיום לימודים או חזרה הביתה"></div>
 <fieldset id="birth-field" hidden><legend>פרטים למשפחה (רשות)</legend>
+<div id="birth-gender-field" hidden><label for="birth-gender">למי מיועדת ברכת הלידה?</label><select id="birth-gender"><option value="">נוסח כללי</option><option value="boy">נולד בן</option><option value="girl">נולדה בת</option></select></div>
 <label class="check"><input id="baby-known" type="checkbox"> להוסיף את שם התינוק או התינוקת (רשות)</label>
+<button id="confirm-legacy-baby-name" type="button" class="secondary" hidden></button>
+<button id="dismiss-legacy-baby-name" type="button" class="secondary" hidden>לא להשתמש בשם מהטיוטה הישנה</button>
 <div id="baby-name-field" hidden><label for="baby-name">שם התינוק או התינוקת (חובה כשבוחרים להוסיף שם)</label><input id="baby-name" maxlength="70"></div>
 <label class="check"><input id="birth-extra" type="checkbox"> רוצה להזכיר עוד מישהו או משהו? (רשות)</label><div id="birth-extra-field" hidden class="dictation-field"><label for="siblings">מי או מה תרצו להזכיר? (רשות)</label><input id="siblings" maxlength="160" placeholder="למשל: האחיות תמר וליבי, או פרט על אחד ההורים">
 <button type="button" class="mic secondary" data-dictate="siblings" aria-label="מיקרופון להכתבת שמות האחים"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/></svg></button></div>
@@ -730,7 +733,7 @@ if (location.hostname==='hotam.vip') {
 <div id="relation-field" hidden><label for="relation">קרבה (רשות)</label><select id="relation"><option value="other">אחר / ללא ציון קרבה</option><option value="relative">משפחה</option><option value="parent">הורים</option><option value="grandparent">סבא וסבתא</option><option value="friend">חברים</option><option value="neighbor">שכנים</option><option value="inlaws">מחותנים</option><option value="siblings">אחים ואחיות</option><option value="uncles">דודים ודודות</option><option value="colleagues">עמיתים לעבודה</option><option value="community">בני הקהילה</option></select></div>
 <label for="style">נוסח ועיצוב</label><select id="style"><option value="modern">יהודי</option><optgroup label="דתי"><option value="religious">כללי</option><option value="religious-national">דתי לאומי</option><option value="hardal">חרד״לי</option></optgroup><optgroup label="חרדי"><option value="haredi">כללי</option><option value="hasidic" selected>חסידי</option><option value="litvish">ליטאי</option><option value="brisk">בריסקי · נוסח ישיבתי בשילוב ארמית</option><option value="chabad" hidden disabled>חב״ד</option><option value="concise" hidden disabled>חסידי תמציתי</option><option value="faith" hidden disabled>תורני · סייעתא דשמיא</option><option value="sephardi">ספרדי · תורני</option><option value="sephardi-yeshiva" hidden disabled>ספרדי · ישיבתי</option><option value="sephardi-family" hidden disabled>ספרדי · מסורתי משפחתי</option></optgroup></select>
 <label for="language">שפת הברכה</label><select id="language"><option value="he">עברית</option><option value="yi">יידיש</option><option value="en">English · אנגלית</option><option value="fr">Français · צרפתית</option><option value="es">Español · ספרדית</option><option value="ru">Русский · רוסית</option></select><small id="language-help" hidden>הנוסח יופיע בשפה שנבחרה. שמות ופרטים אישיים מופיעים כפי שהקלדתם.</small><label for="blessing-format">צורת הברכה ואורכה</label><select id="blessing-format" aria-describedby="format-help"></select><small id="format-help"></small><div class="engine-settings" aria-hidden="true"><div id="verse-field" hidden><label for="composition">צורת הברכה</label><select id="composition"><option value="prose">ברכה רגילה</option><option value="1">חרוזים · בית אחד</option><option value="2">חרוזים · שני בתים</option><option value="3">חרוזים · שלושה בתים</option><option value="4" hidden disabled>חרוזים · ארבעה בתים</option><option value="5" hidden disabled>חרוזים · חמישה בתים</option><option value="6" hidden disabled>חרוזים · שישה בתים</option><option value="7" hidden disabled>חרוזים · שבעה בתים</option><option value="8" hidden disabled>חרוזים · שמונה בתים</option></select><small>ארבע שורות בכל בית.</small></div><div id="length-field"><label for="length">אורך הברכה</label><select id="length" aria-describedby="length-help"><option value="short">קצר</option><option value="medium">בינוני</option><option value="long">ארוך</option><option value="extended">מורחב</option><option value="full">מלא</option></select><small id="length-help">קצר — פסקה מלאה. בינוני — שתי פסקאות. ארוך — ארבע פסקאות, לעיצוב בדף A4.</small></div></div>
-<label for="paper">גודל דף</label><select id="paper"><option value="A4">A4, דף רגיל (21 × 29.7 ס״מ)</option><option value="A5">A5 (14.8 × 21 ס״מ)</option><option value="A5-on-A4">A5 על דף A4, עם מסגרת חיתוך</option><option value="A3">A3 (29.7 × 42 ס״מ)</option><option value="B4">B4, בין A4 ל־A3 (25 × 35.3 ס״מ)</option><option value="custom">מותאם אישית בס״מ</option></select>
+<label for="paper">גודל דף</label><select id="paper" aria-describedby="paper-format-help"><option value="A4">A4, דף רגיל (21 × 29.7 ס״מ)</option><option value="A5">A5 (14.8 × 21 ס״מ)</option><option value="A5-on-A4">A5 על דף A4, עם מסגרת חיתוך</option><option value="A3">A3 (29.7 × 42 ס״מ)</option><option value="B4">B4, בין A4 ל־A3 (25 × 35.3 ס״מ)</option><option value="custom">מותאם אישית בס״מ</option></select><small id="paper-format-help">A4 — דף רגיל. A5 — חצי מדף A4, להדפסה ישירות על נייר A5. A5 על A4 — להדפסה על נייר רגיל ולחיתוך לפי המסגרת.</small>
 <div id="custom-paper" hidden><label for="paper-width">רוחב בס״מ</label><input id="paper-width" type="number" min="5" max="100" step="0.1" value="21"><label for="paper-height">גובה בס״מ</label><input id="paper-height" type="number" min="5" max="100" step="0.1" value="29.7"></div>
 <label for="appearance">סגנון הדפסה</label><select id="appearance">
 <option value="economy">רקע לבן · כותרת ומסגרת בצבע</option>
@@ -920,6 +923,14 @@ function updateBackgroundPreview(){
   ? 'הרקע שנבחר: '+background.label+'.'
   : 'הרקע הצבעוני זמין במצב הדפסה עם רקע צבעוני.';
 }
+const birthVariants={
+ he:[['מזל טוב להולדת הבן','מזל טוב להולדת הבת'],[['הילד או הילדה','בנכם','בתכם'],['התינוק או התינוקת','התינוק','התינוקת']]],
+ yi:[['מזל טוב צו דער געבורט פון א זון','מזל טוב צו דער געבורט פון א טאכטער'],[['דאס קינד','דער זון','די טאכטער'],['פונעם קינד','פונעם זון','פון דער טאכטער']]],
+ en:[['Mazel tov on the birth of your son','Mazel tov on the birth of your daughter'],[['your child','your son','your daughter']]],
+ fr:[['Mazal tov pour la naissance de votre fils','Mazal tov pour la naissance de votre fille'],[['votre enfant','votre fils','votre fille']]],
+ es:[['Mazal tov por el nacimiento de su hijo','Mazal tov por el nacimiento de su hija'],[['a su bebé','a su hijo','a su hija']]],
+ ru:[['Мазл тов с рождением сына','Мазл тов с рождением дочери'],[['Пусть ребёнок','Пусть сын','Пусть дочь']]],
+};
 function birthDetail(value){
  const text=value.trim().replace(/[.!?]+$/u,'');
  if(/^האחי(?:ם|ות)|^הילדים|^אחי(?:ם|ות)/u.test(text)){
@@ -1646,7 +1657,9 @@ function render(){
  get('dear').hidden=!get('dear').textContent;
  const age=get('age').value;
  const customHeading=eventId==='other'&&get('occasion').value.trim()?'ברכה לכבוד '+get('occasion').value.trim():null;
- const defaultTitle=localized?.heading??(language==='yi'?rabbi?.yi[0]:null)??(eventId==='birthday'&&age!==''?'מזל טוב ליום הולדת '+age:(card?.heading??customHeading??event.heading));
+ const birthIndex=eventId==='birth'?['boy','girl'].indexOf(get('birth-gender').value):-1;
+ const birthVariant=birthIndex>=0?birthVariants[language]:null;
+ const defaultTitle=birthVariant?.[0][birthIndex]??localized?.heading??(language==='yi'?rabbi?.yi[0]:null)??(eventId==='birthday'&&age!==''?'מזל טוב ליום הולדת '+age:(card?.heading??customHeading??event.heading));
  get('heading').textContent=useNames?recipient:mode==='custom'?get('custom-title').value.trim()||defaultTitle:defaultTitle;
  const showBarName=bar&&language==='he'&&style==='hasidic'&&mode==='auto'&&Boolean(recipient);
  get('result').dataset.barName=String(showBarName);
@@ -1659,9 +1672,20 @@ function render(){
   get('heading').replaceChildren(recipient,wish);
  }
  get('custom-title-field').hidden=mode!=='custom';
- const sections=localized?.lines??(rabbi
+ let sections=localized?.lines??(rabbi
   ? rabbiParagraphs(rabbi,language,length,detail,edition)
   : card?.lines??lengthenedHebrew(eventId,length,lines));
+ if(birthVariant){
+  const templateText=new Set([
+   ...translations[language]?.birth?.slice(1)??[],
+   ...yiddishOccasions.birth.slice(1),
+  ]);
+  sections=sections.map(section=>{
+   if(language!=='he'&&!templateText.has(section)&&!yiddishOccasions.birth.slice(1).some(line=>section.startsWith(line)))return section;
+   if(language==='he'&&!section.startsWith('שתגדלו את הילד או הילדה')&&!section.startsWith('שתזכו לגדל את התינוק או התינוקת'))return section;
+   return birthVariant[1].reduce((line,[phrase,boy,girl])=>line.replace(phrase,birthIndex===0?boy:girl),section);
+  });
+ }
  const resultCard=get('result');
  resultCard.dataset.rabbi=String(Boolean(rabbi));
  const ink={gold:'#63491f',wine:'#6e283d',navy:'#243d61',black:'#171717'};
@@ -1977,9 +2001,28 @@ const recipientFields={
  birthday:['שם החוגג או החוגגת','למשל רחל']
 };
 for(const [key,[,label,example]] of Object.entries(newEvents)) recipientFields[key]=[label,example];
-const isBirthEvent = event => ['birth','brit','brita','pidyon'].includes(event);
+const birthEvents=['birth','brit','brita','pidyon'];
+const isBirthEvent = event => birthEvents.includes(event);
+const babyByEvent=Object.create(null);
+let babyDraftEvent;
+let legacyBabyName='';
+function captureBabyDraft(){
+ if(!isBirthEvent(babyDraftEvent))return;
+ babyByEvent[babyDraftEvent]={known:get('baby-known').checked,name:get('baby-name').value};
+}
+function loadBabyDraft(event){
+ babyDraftEvent=event;
+ const baby=babyByEvent[event];
+ get('baby-known').checked=baby?.known===true;
+ get('baby-name').value=baby?.name??'';
+}
 function updateBabyField(){
- const enabled=isBirthEvent(get('event').value) && get('baby-known').checked;
+ const familyEvent=isBirthEvent(get('event').value);
+ const enabled=familyEvent && get('baby-known').checked;
+ const suggestion=get('confirm-legacy-baby-name');
+ suggestion.hidden=!familyEvent||!legacyBabyName||Boolean(get('baby-name').value.trim());
+ get('dismiss-legacy-baby-name').hidden=suggestion.hidden;
+ suggestion.textContent=suggestion.hidden?'':'להוסיף לברכה זו את השם מהטיוטה הישנה: '+legacyBabyName;
  get('baby-name-field').hidden=!enabled;
  get('baby-name').disabled=!enabled;
  get('baby-name').required=enabled;
@@ -2025,6 +2068,27 @@ function startDictation(button){
 }
 for(const button of document.querySelectorAll('[data-dictate]')) button.addEventListener('click',()=>startDictation(button));
 get('baby-known').addEventListener('change',updateBabyField);
+get('baby-name').addEventListener('input',()=>{
+ if(isBirthEvent(babyDraftEvent)&&get('baby-name').value.trim())legacyBabyName='';
+ updateBabyField();
+});
+get('dismiss-legacy-baby-name').addEventListener('click',()=>{
+ legacyBabyName='';
+ updateBabyField();
+ saveDraft();
+ get('baby-known').focus();
+});
+get('confirm-legacy-baby-name').addEventListener('click',()=>{
+ if(!isBirthEvent(babyDraftEvent)||babyDraftEvent!==get('event').value||
+    !legacyBabyName||get('baby-name').value.trim())return;
+ get('baby-name').value=legacyBabyName;
+ get('baby-known').checked=true;
+ legacyBabyName='';
+ updateBabyField();
+ saveDraft();
+ queueLivePreview();
+ get('baby-name').focus();
+});
 get('paper').addEventListener('change',()=>{updatePaper();queueLivePreview();});
 get('appearance').addEventListener('change',updatePaper);
 function syncRecipientField(){
@@ -2059,6 +2123,8 @@ function updateEventFields(){
  updateBackgrounds();
  const [label,placeholder]=engagement?['שם הכלה בכתיב הרצוי','למשל רחל']:familyBirth?['שמות ההורים','למשל חיים ורחל']:recipientFields[selected];
  get('birth-field').hidden=!familyBirth;
+ get('birth-gender-field').hidden=selected!=='birth';
+ get('birth-gender').disabled=selected!=='birth';
  get('unknown-name-field').hidden=!bar;
  get('unknown-name').disabled=!bar;
  syncRecipientField();
@@ -2073,6 +2139,11 @@ function updateEventFields(){
  get('age').disabled=selected!=='birthday';
 }
 get('event').addEventListener('change',()=>{
+ const selected=get('event').value;
+ if(selected!==babyDraftEvent){
+  captureBabyDraft();
+  loadBabyDraft(selected);
+ }
  edition=0;
  updateEventFields();
  updatePaper();
@@ -2093,7 +2164,11 @@ function showPrintHelp(){
  get('background-controls').hidden=appearance!=='full';
 }
 get('appearance').addEventListener('change',()=>{showPrintHelp();updateBackgroundPreview();queueLivePreview();});
-get('settings').addEventListener('reset',()=>queueMicrotask(()=>{edition=0;backgroundChosen=false;updateEventFields();showPrintHelp();saveDraft();}));
+get('settings').addEventListener('reset',()=>queueMicrotask(()=>{
+ delete babyByEvent[babyDraftEvent];
+ loadBabyDraft(get('event').value);
+ edition=0;backgroundChosen=false;updateEventFields();showPrintHelp();saveDraft();
+}));
 showPrintHelp();
 get('background-scope').addEventListener('change',()=>{
  updateBackgrounds();
@@ -2314,10 +2389,13 @@ get('clear-history').addEventListener('click',()=>{
 get('card-date').addEventListener('change',()=>{queueLivePreview();});
 get('card-date-format').addEventListener('change',()=>{saveDraft();writeHebrewDate();sizeCardCopy();});
 
-const draftFields=['event','recipient','unknown-name','parents','groom','target','host-name','occasion','age','baby-known','baby-name','birth-extra','siblings','sender','relation','style','language','composition','length','heading-mode','custom-title','headline-font','body-font','headline-ink','body-ink','emphasize-name','card-date','card-date-format','paper','paper-width','paper-height','appearance','mono-art','background-scope','background','detail-subject','detail'];
+const draftFields=['event','recipient','unknown-name','parents','groom','target','host-name','occasion','age','birth-gender','birth-extra','siblings','sender','relation','style','language','composition','length','heading-mode','custom-title','headline-font','body-font','headline-ink','body-ink','emphasize-name','card-date','card-date-format','paper','paper-width','paper-height','appearance','mono-art','background-scope','background','detail-subject','detail'];
 function saveDraft(){
  try{
   const draft=Object.fromEntries(draftFields.map(id=>[id,get(id).type==='checkbox'?get(id).checked:get(id).value]));
+  captureBabyDraft();
+  draft.babyByEvent=babyByEvent;
+  if(legacyBabyName)draft.legacyBabyName=legacyBabyName;
   draft.backgroundChosen=backgroundChosen;
   draft.edition=edition;
   sessionStorage.setItem(draftKey,JSON.stringify(draft));
@@ -2332,7 +2410,18 @@ if(savedDraft){
   if(get(id).type==='checkbox')get(id).checked=Boolean(value);
   else if(typeof value==='string')get(id).value=value;
  }
+ const scoped=savedDraft.babyByEvent;
+ for(const event of birthEvents){
+  const baby=scoped?.[event];
+  if(baby&&typeof baby.name==='string'){
+   babyByEvent[event]={known:baby.known===true,name:baby.name};
+  }
+ }
+ // The legacy format gives the last event, never the source of the name.
+ const unassigned=scoped?savedDraft.legacyBabyName:savedDraft['baby-name'];
+ if(typeof unassigned==='string')legacyBabyName=unassigned.trim().slice(0,70);
 }
+loadBabyDraft(get('event').value);
 updateEventFields();
 if(savedDraft?.backgroundChosen&&backgrounds.some(x=>x.id===savedDraft.background)){
  get('background').value=savedDraft.background;
