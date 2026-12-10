@@ -916,8 +916,14 @@ function updateBackgroundPreview(){
  preview.dataset.background=id;
  preview.alt=background?.label??'';
  const cssImage=id==='plain'?'':getComputedStyle(document.documentElement).getPropertyValue('--'+id).trim();
- preview.hidden=!cssImage;
- if(cssImage)preview.src=cssImage.slice(4,-1);
+ // Safari can serialize custom-property URL tokens with CSS escapes.
+ // Resolve those escapes before assigning the URL to an HTML image.
+ const imageUrl=cssImage.match(/^url\(\s*(["']?)(.*?)\1\s*\)$/i)?.[2].replace(
+  /\\([0-9a-f]{1,6})(?:\r\n|[\t\n\f\r ])?|\\([^\n\f\r])/gi,
+  (_,hex,char)=>hex?String.fromCodePoint(Math.min(parseInt(hex,16),0x10ffff)):char
+ );
+ preview.hidden=!imageUrl;
+ if(imageUrl)preview.src=imageUrl;
  else preview.removeAttribute('src');
  get('background-help').textContent=colored&&background
   ? 'הרקע שנבחר: '+background.label+'.'
