@@ -34,9 +34,18 @@ function captureCard() {
   const bodySize = Math.max(12, Math.min(19, width * 0.027));
   take(meta, bodySize * 0.72, 7);
   take(element('rabbi-intro'), bodySize, 6);
-  take(element('heading'), bodySize * 1.65, 10);
-  take(element('rabbi-honorific'), bodySize, 5);
-  take(element('dear'), bodySize, 6);
+  const barName = card.querySelector('.bar-recipient-name');
+  if (barName) {
+    take(card.querySelector('.bar-recipient-title'), bodySize, 4);
+    take(barName, bodySize * 1.9, 6);
+    const barWish = card.querySelector('.bar-heading-wish');
+    if (barWish) take(barWish, bodySize * 1.15, 9);
+    if (barName.parentElement.id === 'dear') take(element('heading'), bodySize * 1.65, 10);
+  } else {
+    take(element('heading'), bodySize * 1.65, 10);
+    take(element('rabbi-honorific'), bodySize, 5);
+    take(element('dear'), bodySize, 6);
+  }
   take(element('greeting'), bodySize, 11);
   take(element('signature'), bodySize, 0);
   if (card.hidden || element('next-step').hidden || !textBlocks.length) throw Error('No blessing to export');
