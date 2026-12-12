@@ -750,8 +750,8 @@ if (location.hostname==='hotam.vip') {
 <p id="form-feedback" role="status" aria-live="polite"></p>
 <small>הברכה מותאמת לפי הפרטים שמילאתם ומבחר נוסחים לפי האירוע. הטקסט המוקלד ותצלום הדף מעובדים בתצוגה המקומית.</small></form>
 <article hidden id="result" data-style="hasidic" tabindex="-1" aria-live="polite"><img id="card-art" alt="" hidden><img id="paper-photo-preview" alt="" hidden><div class="card-meta" dir="rtl"><span>בס״ד</span><time id="hebrew-date"></time></div><div class="copy-slot"><div class="card-copy"><div class="ornament" aria-hidden="true">❧</div>
-<svg class="print-sketch" viewBox="0 0 250 45" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 37Q56 4 124 37Q194 4 238 37M38 20q-11 1-17-8 11 0 17 8m16-4q-8-3-11-12 11 5 11 12m158 4q11 1 17-8-11 0-17 8m-16-4q8-3 11-12-11 5-11 12M124 37q-8-14 0-22 8 8 0 22"/></svg><p class="dear" id="dear"></p><p id="rabbi-intro" hidden></p><h2 id="heading">מזל טוב לבר המצווה</h2><p id="rabbi-honorific" hidden></p><div id="greeting"></div><footer id="signature"></footer></div></div></article><div id="next-step" class="next-step" hidden><button id="print" type="button" class="secondary">הדפסה / שמירה כ־PDF</button>
-<small>לשמירת קובץ, בוחרים ״שמירה כ־PDF״ בחלון ההדפסה.</small>
+<svg class="print-sketch" viewBox="0 0 250 45" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 37Q56 4 124 37Q194 4 238 37M38 20q-11 1-17-8 11 0 17 8m16-4q-8-3-11-12 11 5 11 12m158 4q11 1 17-8-11 0-17 8m-16-4q8-3 11-12-11 5-11 12M124 37q-8-14 0-22 8 8 0 22"/></svg><p class="dear" id="dear"></p><p id="rabbi-intro" hidden></p><h2 id="heading">מזל טוב לבר המצווה</h2><p id="rabbi-honorific" hidden></p><div id="greeting"></div><footer id="signature"></footer></div></div></article><div id="next-step" class="next-step" hidden><button id="print" type="button" class="secondary">הדפסת הברכה</button> <button id="download-pdf" type="button" class="secondary" aria-describedby="pdf-download-help">הורדת PDF</button>
+<small id="pdf-download-help">הורדת PDF יוצרת קובץ מקומי. הטקסט בקובץ מוצג כתמונה ואינו ניתן לבחירה.</small><small id="pdf-download-status" role="status"></small>
 <div class="blessing-result-feedback" id="blessing-result-feedback" hidden>
 <span>מצאתם נוסח שמתאים?</span>
 <button type="button" class="secondary" id="blessing-fit">כן, מתאים לי</button>
@@ -2446,5 +2446,6 @@ get('settings').addEventListener('change',queueLivePreview);
 get('settings').addEventListener('reset',queueLivePreview);
 refreshLivePreview();
 </script>
+<script type="module" src="blessings-pdf.js"></script>
 <nav class="hotam-return hotam-return--bottom" aria-label="קישורי חזרה"><div class="hotam-return__inner"><a href="./">דף הבית</a></div></nav>
 </body></html>
