@@ -31,7 +31,7 @@ function captureCard() {
   const trim = element('paper').value === 'A5-on-A4';
   const width = (trim ? 148 : sheetWidth - 18) * mmToPx;
   const height = (trim ? 210 : sheetHeight - 18) * mmToPx;
-  const bodySize = Math.max(12, Math.min(19, width * 0.027));
+  const bodySize = Math.max(12, Math.min(19, width * 0.027)) * ({small:.9,regular:1,large:1.12}[element('wording-size').value]||1);
   take(meta, bodySize * 0.72, 7);
   take(element('rabbi-intro'), bodySize, 6);
   const barName = card.querySelector('.bar-recipient-name');
