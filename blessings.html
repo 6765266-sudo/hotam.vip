@@ -512,12 +512,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #result,#result[data-extended="true"],#result[data-trim="a5"]{width:var(--print-width);max-width:none;height:var(--print-height);min-height:0;break-inside:avoid;margin:0 auto}
 }
 
-#result{--body-size:4.0cqw;--poetry-start:8%;--poetry-end:4%;--poetry-step:2.3cqw}
+#result{--wording-scale:1;--body-size:4.0cqw;--poetry-start:8%;--poetry-end:4%;--poetry-step:2.3cqw}
 #result[data-background="jewelry"]{--poetry-start:9%;--poetry-end:3%;--body-size:4.2cqw;--safe-bottom:22%}
 #result[data-background="shabbat"]{--poetry-start:8%;--poetry-end:4%;--body-size:4.15cqw}
 #result[data-background^="tefillin"]{--poetry-start:6%;--poetry-end:4%;--body-size:4.15cqw}
 #result[data-background="waterfall"]{--poetry-start:7%;--poetry-end:4%}
-#result .copy-slot #greeting{font-size:calc(var(--body-size) * var(--fit-scale,1));white-space:pre-line;overflow-wrap:anywhere}
+#result .copy-slot #greeting{font-size:calc(var(--body-size) * var(--wording-scale,1) * var(--fit-scale,1));white-space:pre-line;overflow-wrap:anywhere}
 #result[data-longverse="true"] .copy-slot #greeting{line-height:1.16;margin-inline:var(--poetry-start) var(--poetry-end);text-align:start}
 .verse-stanza{margin:0;break-inside:avoid}
 .verse-stanza+.verse-stanza,.verse-note{margin-block-start:.68em}
@@ -716,6 +716,7 @@ if (location.hostname==='hotam.vip') {
 <header><h1>חותם ברכות</h1><p>בחרו אירוע, מלאו את השמות והכינו ברכה אישית להדפסה בחינם.</p></header>
 <main>
 <noscript><p class="form-error">המחולל זקוק להפעלת JavaScript. הפעילו JavaScript בדפדפן כדי להכין ברכה.</p></noscript><form id="settings" novalidate autocomplete="off"><label for="event">אירוע</label><select id="event"><option value="bar">בר מצווה</option><option value="wedding">חתונה</option><option value="birthday">יום הולדת</option><option value="bat">בת מצווה</option><option value="engagement">אירוסין</option><option value="birth">לידה</option><option value="brit">ברית</option><option value="pidyon">פדיון הבן</option><option value="brita">בריתה / שמחת הבת</option><option value="family">מסיבה משפחתית</option><optgroup label="חגים"><option value="chanukah">מסיבת חנוכה</option><option value="purim">משלוח מנות אישי</option><option value="purim-teacher">משלוח מנות למלמד בחיידר</option></optgroup><option value="home">חנוכת הבית</option><option value="shabbat">תודה על אירוח בשבת</option><option value="hosting">תודה על אירוח ביום חול</option><option value="groom-shabbat">מתנה לשבת חתן</option><option value="bride-shabbat">מתנה לשבת כלה</option><optgroup label="ברכה לרבנים"><option value="rosh-yeshiva">ראש ישיבה</option><option value="rosh-kollel">ראש כולל</option><option value="rebbe">אדמו״ר</option><option value="rebbe-son">בן אדמו״ר</option></optgroup><option value="other">אירוע אחר</option></select>
+<div id="bar-purpose-field"><label for="bar-purpose" id="bar-purpose-label">סוג הברכה לבר מצווה</label><select id="bar-purpose"><option value="regular">ברכת בר מצווה</option><option value="book">הקדשה לספר לבר מצווה</option></select></div>
 <label for="recipient" id="recipient-label">שם חתן בר המצווה</label><input id="recipient" name="blessing-recipient" autocomplete="off" required maxlength="70" placeholder="למשל נתנאל"><details class="recent" id="recent-recipient" hidden><summary>בחירה מההיסטוריה · שם מקבל הברכה</summary><div id="recent-recipient-items"></div></details><label id="unknown-name-field" class="check"><input id="unknown-name" type="checkbox"> שם חתן בר המצווה אינו ידוע</label>
 <fieldset id="engagement-fields" hidden><legend>למי מוסרים את הברכה?</legend>
 <label for="target">נמען</label><select id="target"><option value="parents">הורי הכלה</option><option value="groom-parents">הורי החתן</option><option value="bride">הכלה</option><option value="couple">בני הזוג</option></select>
@@ -739,6 +740,13 @@ if (location.hostname==='hotam.vip') {
 <div id="relation-field" hidden><label for="relation">קרבה (רשות)</label><select id="relation"><option value="other">אחר / ללא ציון קרבה</option><option value="relative">משפחה</option><option value="parent">הורים</option><option value="grandparent">סבא וסבתא</option><option value="friend">חברים</option><option value="neighbor">שכנים</option><option value="inlaws">מחותנים</option><option value="siblings">אחים ואחיות</option><option value="uncles">דודים ודודות</option><option value="colleagues">עמיתים לעבודה</option><option value="community">בני הקהילה</option></select></div>
 <label for="style">נוסח ועיצוב</label><select id="style"><option value="modern">יהודי</option><optgroup label="דתי"><option value="religious">כללי</option><option value="religious-national">דתי לאומי</option><option value="hardal">חרד״לי</option></optgroup><optgroup label="חרדי"><option value="haredi">כללי</option><option value="hasidic" selected>חסידי</option><option value="litvish">ליטאי</option><option value="brisk">בריסקי · נוסח ישיבתי בשילוב ארמית</option><option value="chabad" hidden disabled>חב״ד</option><option value="concise" hidden disabled>חסידי תמציתי</option><option value="faith" hidden disabled>תורני · סייעתא דשמיא</option><option value="sephardi">ספרדי · תורני</option><option value="sephardi-yeshiva" hidden disabled>ספרדי · ישיבתי</option><option value="sephardi-family" hidden disabled>ספרדי · מסורתי משפחתי</option></optgroup></select>
 <label for="language">שפת הברכה</label><select id="language"><option value="he">עברית</option><option value="yi">יידיש</option><option value="en">English · אנגלית</option><option value="fr">Français · צרפתית</option><option value="es">Español · ספרדית</option><option value="ru">Русский · רוסית</option></select><small id="language-help" hidden>הנוסח יופיע בשפה שנבחרה. שמות ופרטים אישיים מופיעים כפי שהקלדתם.</small><label for="blessing-format">צורת הברכה ואורכה</label><select id="blessing-format" aria-describedby="format-help"></select><small id="format-help"></small><div class="engine-settings" aria-hidden="true"><div id="verse-field" hidden><label for="composition">צורת הברכה</label><select id="composition"><option value="prose">ברכה רגילה</option><option value="1">חרוזים · בית אחד</option><option value="2">חרוזים · שני בתים</option><option value="3">חרוזים · שלושה בתים</option><option value="4" hidden disabled>חרוזים · ארבעה בתים</option><option value="5" hidden disabled>חרוזים · חמישה בתים</option><option value="6" hidden disabled>חרוזים · שישה בתים</option><option value="7" hidden disabled>חרוזים · שבעה בתים</option><option value="8" hidden disabled>חרוזים · שמונה בתים</option></select><small>ארבע שורות בכל בית.</small></div><div id="length-field"><label for="length">אורך הברכה</label><select id="length" aria-describedby="length-help"><option value="short">קצר</option><option value="medium">בינוני</option><option value="long">ארוך</option><option value="extended">מורחב</option><option value="full">מלא</option></select><small id="length-help">קצר — פסקה מלאה. בינוני — שתי פסקאות. ארוך — ארבע פסקאות, לעיצוב בדף A4.</small></div></div>
+<div class="wording-controls">
+<label for="wording-mode" id="wording-label">איזה נוסח תרצו?</label>
+<select id="wording-mode"><option value="seal">ברכת חותם</option><option value="combined">ברכת חותם עם מילים משלי</option><option value="personal">רק הנוסח שלי</option></select>
+<div id="personal-wording-field" hidden><label for="personal-wording" id="personal-wording-label">מילים אישיות</label><textarea id="personal-wording" maxlength="4000" rows="5"></textarea><small id="personal-wording-help">המילים שלכם יופיעו לפני החתימה.</small></div>
+<label for="wording-size" id="wording-size-label">גודל אותיות הברכה</label>
+<select id="wording-size"><option value="small">קטן</option><option value="regular" selected>רגיל</option><option value="large">גדול</option></select>
+</div>
 <label for="paper">גודל דף</label><select id="paper" aria-describedby="paper-format-help"><option value="A4">A4, דף רגיל (21 × 29.7 ס״מ)</option><option value="A5">A5 (14.8 × 21 ס״מ)</option><option value="A5-on-A4">A5 על דף A4, עם מסגרת חיתוך</option><option value="A3">A3 (29.7 × 42 ס״מ)</option><option value="B4">B4, בין A4 ל־A3 (25 × 35.3 ס״מ)</option><option value="custom">מותאם אישית בס״מ</option></select><small id="paper-format-help">A4 — דף רגיל. A5 — חצי מדף A4, להדפסה ישירות על נייר A5. A5 על A4 — להדפסה על נייר רגיל ולחיתוך לפי המסגרת.</small>
 <div id="custom-paper" hidden><label for="paper-width">רוחב בס״מ</label><input id="paper-width" type="number" min="5" max="100" step="0.1" value="21"><label for="paper-height">גובה בס״מ</label><input id="paper-height" type="number" min="5" max="100" step="0.1" value="29.7"></div>
 <label for="appearance">סגנון הדפסה</label><select id="appearance">
@@ -756,7 +764,7 @@ if (location.hostname==='hotam.vip') {
 <p id="form-feedback" role="status" aria-live="polite"></p>
 <small>הברכה מותאמת לפי הפרטים שמילאתם ומבחר נוסחים לפי האירוע. הטקסט המוקלד ותצלום הדף מעובדים בתצוגה המקומית.</small></form>
 <article hidden id="result" data-style="hasidic" tabindex="-1" aria-live="polite"><img id="card-art" alt="" hidden><img id="paper-photo-preview" alt="" hidden><div class="card-meta" dir="rtl"><span>בס״ד</span><time id="hebrew-date"></time></div><div class="copy-slot"><div class="card-copy"><div class="ornament" aria-hidden="true">❧</div>
-<svg class="print-sketch" viewBox="0 0 250 45" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 37Q56 4 124 37Q194 4 238 37M38 20q-11 1-17-8 11 0 17 8m16-4q-8-3-11-12 11 5 11 12m158 4q11 1 17-8-11 0-17 8m-16-4q8-3 11-12-11 5-11 12M124 37q-8-14 0-22 8 8 0 22"/></svg><p class="dear" id="dear"></p><p id="rabbi-intro" hidden></p><h2 id="heading">מזל טוב לבר המצווה</h2><p id="rabbi-honorific" hidden></p><div id="greeting"></div><footer id="signature"></footer></div></div></article><div id="next-step" class="next-step" hidden><button id="print" type="button" class="secondary">הדפסת הברכה</button> <button id="download-pdf" type="button" class="secondary" aria-describedby="pdf-download-help">הורדת PDF</button>
+<svg class="print-sketch" viewBox="0 0 250 45" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 37Q56 4 124 37Q194 4 238 37M38 20q-11 1-17-8 11 0 17 8m16-4q-8-3-11-12 11 5 11 12m158 4q11 1 17-8-11 0-17 8m-16-4q8-3 11-12-11 5-11 12M124 37q-8-14 0-22 8 8 0 22"/></svg><p class="dear" id="dear"></p><p id="rabbi-intro" hidden></p><h2 id="heading">מזל טוב לחתן הבר מצווה</h2><p id="rabbi-honorific" hidden></p><div id="greeting"></div><footer id="signature"></footer></div></div></article><div id="next-step" class="next-step" hidden><button id="print" type="button" class="secondary">הדפסת הברכה</button> <button id="download-pdf" type="button" class="secondary" aria-describedby="pdf-download-help">הורדת PDF</button>
 <small id="pdf-download-help">הורדת PDF יוצרת קובץ מקומי. הטקסט בקובץ מוצג כתמונה ואינו ניתן לבחירה.</small><small id="pdf-download-status" role="status"></small>
 <div class="blessing-result-feedback" id="blessing-result-feedback" hidden>
 <span>מצאתם נוסח שמתאים?</span>
@@ -800,7 +808,7 @@ get('feedback-email').addEventListener('click',()=>{
  get('feedback-email').href='mailto:contact@hotam.vip?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 const formulations = {
-  bar:{heading:'מזל טוב לבר המצווה',hasidic:'יהי רצון שתגדל בתורה וביראת שמים, מתוך שמחה וחיות בעבודת ה׳.',litvish:'יהי רצון שתזכה לגדול בתורה וביראת שמים, ושתהא התורה מתוקה בפיך. שתזכה לקיים מצוות בשמחה ולהסב רוב נחת להוריך.',sephardi:'יהי רצון שתגדל לתורה, לחופה ולמעשים טובים, ותזכה לאור תורה, לברכה ולשמחה.',modern:'מזל טוב ליום הגדול שלך! שתמשיך ללכת אחרי הדברים שמשמחים אותך ותיהנה מהדרך, עם משפחה וחברים ששמחים בשמחתך.'},
+  bar:{heading:'מזל טוב לחתן הבר מצווה',hasidic:'יהי רצון שתגדל בתורה וביראת שמים, מתוך שמחה וחיות בעבודת ה׳.',litvish:'יהי רצון שתזכה לגדול בתורה וביראת שמים, ושתהא התורה מתוקה בפיך. שתזכה לקיים מצוות בשמחה ולהסב רוב נחת להוריך.',sephardi:'יהי רצון שתגדל לתורה, לחופה ולמעשים טובים, ותזכה לאור תורה, לברכה ולשמחה.',modern:'מזל טוב ליום הגדול שלך! שתמשיך ללכת אחרי הדברים שמשמחים אותך ותיהנה מהדרך, עם משפחה וחברים ששמחים בשמחתך.'},
   wedding:{heading:'מזל טוב לחתונה',hasidic:'תזכו להקים בית נאמן בישראל, מלא תורה, חסד ושמחה של מצווה.',litvish:'יהי רצון שתשרה שכינה במעונכם, ותבנו בית של תורה, יראה ומידות טובות.',sephardi:'תזכו לבניין עדי עד, לשלום בית, לשפע ברכה ולשמחות רבות.',modern:'שתבנו יחד בית חם, עם שלום, סבלנות ושמחה לימים שעוד יבואו.'},
   birthday:{heading:'מזל טוב ליום ההולדת',hasidic:'יהי רצון שתהא השנה הבאה עליכם לטובה שנה של ברכה, בריאות ונחת, מתוך שמחה בעבודת ה׳.',litvish:'יהי רצון שתתברכו בבריאות וביישוב הדעת, ותעלו בתורה, במידות ובמעשים טובים.',sephardi:'שתתחדשו בשנה של בריאות, פרנסה טובה, נחת ושמחה בלב ובבית.',modern:'שתהיה לך שנה של בריאות, אנשים טובים ורגעים שתרצה לזכור.'}
 };
@@ -1019,7 +1027,7 @@ function barCard(style, language, count, detail){
  if(count<4&&typedParents){
   lines.push(yi?'צו '+parents+': זאלט איר זען אסאך נחת.':parentsAddress+', תרוו ממנו רוב נחת.');
  }
- return {opening:typedName?(yi?'צו דער בר מצווה בחור ':'לחתן בר המצווה ')+typedName:recipient,heading:actualStyle.startsWith('yi-')?'א הארציקן מזל טוב!':'מזל טוב לבר המצווה!',lines};
+ return {opening:typedName?(yi?'צו דער בר מצווה בחור ':'לחתן בר המצווה ')+typedName:recipient,heading:actualStyle.startsWith('yi-')?'א הארציקן מזל טוב!':'מזל טוב לחתן הבר מצווה!',lines};
 }
 
 const additionalBarStanzas={
@@ -1611,9 +1619,52 @@ function writeGreeting(sections,verseMode){
  }
  target.replaceChildren(...blocks);
 }
+const bookDedications={
+ he:{heading:'הקדשה לבר המצווה',hasidic:'לרגל כניסתך לעול תורה ומצוות, ספר זה ניתן לך באהבה. שתמצא בו מתיקות בלימוד, ותגדל בשמחה, ביראת שמים ובמידות טובות.',litvish:'לרגל בר המצווה, ספר זה ניתן לך מתוך הערכה ושמחה. שתזכה לשקוד בלימוד ולהוסיף בתורה, ביראת שמים ובמידות טובות.',formal:'ספר זה ניתן לך באהבה לרגל בר המצווה. שתמצא בו בכל פעם דבר חדש שמאיר את הלימוד.',family:'לכבוד בר המצווה שלך, בחרנו לך ספר שתוכל לפתוח שוב ושוב. שתמצא בו דברים יפים, ותמשיך ללמוד ולשמוח בדרך שלך.'},
+ yi:{heading:'אַ הקדשה צום בר מצווה',body:'לכבוד דיין בר מצווה געבן מיר דיר דאָס ספר מיט ליבשאַפֿט. זאָלסטו געפֿינען אַ מתיקות אין לערנען און וואַקסן אין תורה, יראת שמים און גוטע מידות.'},
+ en:{heading:'A book dedication for your bar mitzvah',body:'For your bar mitzvah, this book is given to you with love. May you find joy in learning and grow in Torah, reverence and kindness.'},
+ fr:{heading:'Dédicace pour ta bar-mitsva',body:'Pour ta bar-mitsva, ce livre t’est offert avec amour. Puisses-tu trouver de la joie dans l’étude et grandir dans la Torah et la bonté.'},
+ es:{heading:'Dedicatoria para tu bar mitzvá',body:'Por tu bar mitzvá, te regalamos este libro con cariño. Que encuentres alegría en el estudio y crezcas en la Torá y la bondad.'},
+ ru:{heading:'Посвящение к бар-мицве',body:'К твоей бар-мицве мы дарим тебе эту книгу с любовью. Пусть учёба приносит радость, а ты растёшь в Торе и добрых делах.'}
+};
+const bookChoiceLabels={
+ he:['סוג הברכה לבר מצווה','ברכת בר מצווה','הקדשה לספר לבר מצווה'],
+ yi:['סאָרט בר מצווה ברכה','בר מצווה ברכה','הקדשה אין אַ ספר צום בר מצווה'],
+ en:['Bar mitzvah greeting type','Bar mitzvah blessing','Book dedication for a bar mitzvah'],
+ fr:['Type de message pour la bar-mitsva','Bénédiction de bar-mitsva','Dédicace dans un livre'],
+ es:['Tipo de felicitación de bar mitzvá','Bendición de bar mitzvá','Dedicatoria en un libro'],
+ ru:['Вид поздравления к бар-мицве','Поздравление к бар-мицве','Посвящение в книге']
+};
+const wordingTranslations={
+ he:['איזה נוסח תרצו?','ברכת חותם','ברכת חותם עם מילים משלי','רק הנוסח שלי','מילים אישיות','המילים שלכם יופיעו לפני החתימה.','גודל אותיות הברכה','קטן','רגיל','גדול'],
+ yi:['וועלכן נוסח ווילט איר?','חותם ברכה','חותם ברכה מיט מיינע ווערטער','נאָר מיין נוסח','אייגענע ווערטער','אייערע ווערטער שטייען פֿאַר דער אונטערשריפט.','גרייס פון ברכה אותיות','קליין','נאָרמאַל','גרויס'],
+ en:['Choose wording','Hotam blessing','Hotam blessing with my words','Only my words','Personal words','Your words appear before the signature.','Blessing text size','Small','Regular','Large'],
+ fr:['Choisir le texte','Bénédiction Hotam','Bénédiction Hotam et mes mots','Mes mots uniquement','Mots personnels','Vos mots apparaissent avant la signature.','Taille du texte','Petit','Normal','Grand'],
+ es:['Elegir el texto','Bendición Hotam','Bendición Hotam con mis palabras','Solo mis palabras','Palabras personales','Tus palabras aparecen antes de la firma.','Tamaño del texto','Pequeño','Normal','Grande'],
+ ru:['Выберите текст','Поздравление Hotam','Поздравление Hotam с моими словами','Только мои слова','Личные слова','Ваши слова появятся перед подписью.','Размер текста','Маленький','Обычный','Большой']
+};
+function updateWordingControls(){
+ const labels=wordingTranslations[get('language').value]||wordingTranslations.he;
+ const bookLabels=bookChoiceLabels[get('language').value]||bookChoiceLabels.he;
+ get('bar-purpose-label').textContent=bookLabels[0];
+ for(const [index,option] of Array.from(get('bar-purpose').options).entries())option.textContent=bookLabels[index+1];
+
+ get('wording-label').textContent=labels[0];
+ for(const [index,option] of Array.from(get('wording-mode').options).entries())option.textContent=labels[index+1];
+ get('personal-wording-label').textContent=labels[4];
+ get('personal-wording-help').textContent=labels[5];
+ get('wording-size-label').textContent=labels[6];
+ for(const [index,option] of Array.from(get('wording-size').options).entries())option.textContent=labels[index+7];
+ const personal=get('wording-mode').value!=='seal';
+ get('personal-wording-field').hidden=!personal;
+ get('personal-wording').required=get('wording-mode').value==='personal';
+ get('personal-wording').lang=get('language').value;
+}
 function render(){
+ updateWordingControls();
  const eventId=get('event').value;
  const event=formulations[eventId];
+ const book=eventId==='bar'&&get('bar-purpose').value==='book';
  const familyBirth=isBirthEvent(eventId);
  const engagement=eventId==='engagement';
  const selectedStyle=get('style').value;
@@ -1685,7 +1736,7 @@ function render(){
  const customHeading=eventId==='other'&&get('occasion').value.trim()?'ברכה לכבוד '+get('occasion').value.trim():null;
  const birthIndex=eventId==='birth'?['boy','girl'].indexOf(get('birth-gender').value):-1;
  const birthVariant=birthIndex>=0?birthVariants[language]:null;
- const defaultTitle=birthVariant?.[0][birthIndex]??localized?.heading??(language==='yi'?rabbi?.yi[0]:null)??(eventId==='birthday'&&age!==''?'מזל טוב ליום הולדת '+age:(card?.heading??customHeading??event.heading));
+ const defaultTitle=book?bookDedications[language].heading:birthVariant?.[0][birthIndex]??localized?.heading??(language==='yi'?rabbi?.yi[0]:null)??(eventId==='birthday'&&age!==''?'מזל טוב ליום הולדת '+age:(card?.heading??customHeading??event.heading));
  get('heading').textContent=useNames?recipient:mode==='custom'?get('custom-title').value.trim()||defaultTitle:defaultTitle;
  const namedHebrewBar=bar&&language==='he'&&Boolean(recipient);
  const showBarName=namedHebrewBar&&(mode==='auto'||mode==='names');
@@ -1699,14 +1750,8 @@ function render(){
   name.textContent=recipient;
   get('dear').replaceChildren(title);
   get('dear').hidden=false;
-  if(showBarName){
+  if(showBarName&&mode==='names'){
    get('heading').replaceChildren(name);
-   if(mode==='auto'){
-    const wish=document.createElement('span');
-    wish.className='bar-heading-wish';
-    wish.textContent=style==='hasidic'?'מזל טוב וברכה לרגל היכנסך לעול תורה ומצוות':defaultTitle;
-    get('heading').append(wish);
-   }
   }else{
    get('dear').append(name);
   }
@@ -1727,6 +1772,7 @@ function render(){
   });
  }
  const resultCard=get('result');
+  resultCard.style.setProperty('--wording-scale', {small:'.9',regular:'1',large:'1.12'}[get('wording-size').value]||'1');
  resultCard.dataset.rabbi=String(Boolean(rabbi));
  const ink={gold:'#63491f',wine:'#6e283d',navy:'#243d61',black:'#171717'};
  for(const side of ['headline','body']){
@@ -1748,13 +1794,22 @@ function render(){
   get('rabbi-honorific').hidden=!recipient||mode==='event';
  }
  resultCard.dataset.rabbiLong=String(Boolean(rabbi)&&['extended','full'].includes(length));
- if(rabbi){
-  get('greeting').replaceChildren(...sections.map(text=>{
+ if(book){
+  const template=bookDedications[language];
+  const bookStyle=style==='hasidic'?'hasidic':style==='litvish'||style==='brisk'?'litvish':style==='modern'?'family':'formal';
+  sections=[template[bookStyle]??template.body];
+ }
+ const wordingMode=get('wording-mode').value;
+  const personalWords=get('personal-wording').value.trim();
+  if(wordingMode==='personal')sections=personalWords?[personalWords]:[];
+  else if(wordingMode==='combined'&&personalWords)sections=[...sections,personalWords];
+  if(rabbi&&wordingMode==='seal'){
+   get('greeting').replaceChildren(...sections.map(text=>{
    const paragraph=document.createElement('p');
    paragraph.textContent=text;
    return paragraph;
   }));
- }else writeGreeting(sections,Boolean(verseMode));
+ }else writeGreeting(sections,Boolean(verseMode)&&wordingMode==='seal');
  const sender=get('sender').value.trim();
  get('signature').textContent=sender;
  get('signature').hidden=!sender;
@@ -2146,6 +2201,7 @@ function updateEventFields(){
  const familyBirth=isBirthEvent(selected);
  const engagement=selected==='engagement';
  get('settings').dataset.event=selected;
+ get('bar-purpose-field').hidden=selected!=='bar';
  get('engagement-fields').hidden=!engagement;
  get('detail-subject-field').hidden=!engagement;
  get('host-name-field').hidden=!isParentRecipient(get('target').value);
@@ -2188,6 +2244,7 @@ get('event').addEventListener('change',()=>{
  updateEventFields();
  updatePaper();
 });
+get('bar-purpose').addEventListener('change',()=>{get('paper').value=get('bar-purpose').value==='book'?'A5-on-A4':'A4';updatePaper();queueLivePreview();});
 get('language').addEventListener('change',()=>{edition=0;syncLanguageOptions();queueLivePreview();});
 get('composition').addEventListener('change',()=>{syncLength();queueLivePreview();});
 get('style').addEventListener('change',()=>{updateBackgrounds();queueLivePreview();});
@@ -2429,7 +2486,7 @@ get('clear-history').addEventListener('click',()=>{
 get('card-date').addEventListener('change',()=>{queueLivePreview();});
 get('card-date-format').addEventListener('change',()=>{saveDraft();writeHebrewDate();sizeCardCopy();});
 
-const draftFields=['event','recipient','unknown-name','parents','groom','target','host-name','occasion','age','birth-gender','birth-extra','siblings','sender','relation','style','language','composition','length','heading-mode','custom-title','headline-font','body-font','headline-ink','body-ink','emphasize-name','card-date','card-date-format','paper','paper-width','paper-height','appearance','mono-art','background-scope','background','detail-subject','detail'];
+const draftFields=['bar-purpose','wording-mode','personal-wording','wording-size','event','recipient','unknown-name','parents','groom','target','host-name','occasion','age','birth-gender','birth-extra','siblings','sender','relation','style','language','composition','length','heading-mode','custom-title','headline-font','body-font','headline-ink','body-ink','emphasize-name','card-date','card-date-format','paper','paper-width','paper-height','appearance','mono-art','background-scope','background','detail-subject','detail'];
 function saveDraft(){
  try{
   const draft=Object.fromEntries(draftFields.map(id=>[id,get(id).type==='checkbox'?get(id).checked:get(id).value]));
