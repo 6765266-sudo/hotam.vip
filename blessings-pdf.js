@@ -229,8 +229,10 @@ downloadButton.addEventListener('click', async () => {
     savedUrl = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = savedUrl;
-    link.download = 'hotam-blessing.pdf';
-    link.textContent = 'שמירת קובץ PDF מוכן';
+    const bookDedication = element('event').value === 'bar' && element('bar-purpose').value === 'book';
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15);
+    link.download = bookDedication ? `hotam-book-dedication-${stamp}.pdf` : 'hotam-blessing.pdf';
+    link.textContent = 'שמירת קובץ PDF מוכן (אם חלון השמירה נסגר)';
     status.replaceChildren(link);
     link.click();
   } catch (error) {
